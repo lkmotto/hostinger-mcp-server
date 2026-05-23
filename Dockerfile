@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:26-alpine
 
 # Install hostinger-api-mcp globally
 RUN npm install -g hostinger-api-mcp
