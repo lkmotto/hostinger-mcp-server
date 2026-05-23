@@ -3,6 +3,9 @@ FROM node:24-alpine
 # Install hostinger-api-mcp globally
 RUN npm install -g hostinger-api-mcp
 
+# Copy proxy wrapper
+COPY server.js /server.js
+
 # Expose HTTP MCP port
 EXPOSE 8100
 
@@ -10,5 +13,5 @@ EXPOSE 8100
 # Optional: DEBUG=true for verbose logging
 ENV DEBUG=false
 
-# Run in HTTP Streamable transport mode — required for Perplexity MCP connector
-CMD ["hostinger-api-mcp", "--http", "--host", "0.0.0.0", "--port", "8100"]
+# Run proxy wrapper (handles GET / probe + proxies to real MCP on 8101)
+CMD ["node", "/server.js"]
