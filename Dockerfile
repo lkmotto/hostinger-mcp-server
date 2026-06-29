@@ -4,7 +4,7 @@ FROM node:24-alpine
 RUN npm install -g hostinger-api-mcp
 
 # Copy proxy wrapper
-COPY server.js /server.js
+COPY src/server.js /server.js
 
 # Expose HTTP MCP port
 EXPOSE 8100
